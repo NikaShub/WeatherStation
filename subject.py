@@ -3,7 +3,6 @@ from observers import WeatherObserver
 
 
 class WeatherStation:
-
     def __init__(self) -> None:
         self._observers: list[WeatherObserver] = []
         self._latest_data: WeatherData | None = None

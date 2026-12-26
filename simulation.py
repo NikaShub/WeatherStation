@@ -5,24 +5,30 @@ from factories import ObserverFactory
 from strategies import WeatherDataStrategy
 from subject import WeatherStation
 
+
 @dataclass(frozen=True, slots=True)
 class SimulationConfig:
     weeks: int = 20
     add_probability: float = 0.25
     remove_probability: float = 0.2
 
+
 class WeatherSimulation:
-    def __init__(self,
-                station: WeatherStation,
-                strategy: WeatherDataStrategy,
-                factory: ObserverFactory,
-                config: SimulationConfig | None = None,
-                random_generator: random.Random | None = None,):
+    def __init__(
+        self,
+        station: WeatherStation,
+        strategy: WeatherDataStrategy,
+        factory: ObserverFactory,
+        config: SimulationConfig | None = None,
+        random_generator: random.Random | None = None,
+    ):
         self._station = station
         self._strategy = strategy
         self._factory = factory
         self._config = config if config is not None else SimulationConfig()
-        self._random_generator = random_generator if random_generator is not None else random.Random()
+        self._random_generator = (
+            random_generator if random_generator is not None else random.Random()
+        )
 
     def run(self) -> list[str]:
         logs: list[str] = []
@@ -45,8 +51,8 @@ class WeatherSimulation:
             self._station.attach(new_observer)
             changes.append(f"Adding: {new_observer.name}")
         if (
-                self._station.observers
-                and self._random_generator.random() < self._config.remove_probability
+            self._station.observers
+            and self._random_generator.random() < self._config.remove_probability
         ):
             target = self._random_generator.choice(self._station.observers)
             self._station.detach(target)

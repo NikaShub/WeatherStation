@@ -10,6 +10,7 @@ from strategies import (
 )
 from subject import WeatherStation
 
+
 def build_default_simulation(seed: int | None = None) -> WeatherSimulation:
     random_generator = random.Random(seed)
     station = WeatherStation()
@@ -44,7 +45,6 @@ def build_default_simulation(seed: int | None = None) -> WeatherSimulation:
         config=config,
         random_generator=random_generator,
     )
-
 
 
 def main() -> None:

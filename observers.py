@@ -3,14 +3,14 @@ from collections import deque
 
 from models import WeatherData
 
+
 class WeatherObserver(ABC):
     @property
     @abstractmethod
-    def name(self) -> str:
-        ...
+    def name(self) -> str: ...
     @abstractmethod
-    def update(self, data: WeatherData) -> str | None:
-        ...
+    def update(self, data: WeatherData) -> str | None: ...
+
 
 class WeatherDisplay(WeatherObserver):
     @property
@@ -23,8 +23,8 @@ class WeatherDisplay(WeatherObserver):
             f"Humidity = {data.humidity}%, Wind Speed = {data.wind_speed} km/h"
         )
 
-class TemperatureAlert(WeatherObserver):
 
+class TemperatureAlert(WeatherObserver):
     def __init__(self, threshold: int) -> None:
         self._threshold = threshold
 
@@ -44,6 +44,7 @@ class TemperatureAlert(WeatherObserver):
             )
         return None
 
+
 class HumidityAlert(WeatherObserver):
     def __init__(self, threshold: int) -> None:
         self._threshold = threshold
@@ -59,8 +60,7 @@ class HumidityAlert(WeatherObserver):
     def update(self, data: WeatherData) -> str | None:
         if data.humidity > self._threshold:
             return (
-                f"HumidityAlert: **Alert! Humidity exceeded "
-                f"{self._threshold}%: {data.humidity}%**"
+                f"HumidityAlert: **Alert! Humidity exceeded {self._threshold}%: {data.humidity}%**"
             )
         return None
 
