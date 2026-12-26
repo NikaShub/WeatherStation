@@ -1,0 +1,21 @@
+[project]
+name = "weather-monitoring-system"
+version = "0.1.0"
+description = "Weather Monitoring System using Observer, Strategy, and Factory Method patterns"
+requires-python = ">=3.13"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
