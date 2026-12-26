@@ -65,6 +65,5 @@ class ChainedWeatherStrategy(WeatherDataStrategy):
 
     def next_weather(self) -> WeatherData:
         if self._initial.has_next:
-            message = "No more fixed weather snapshots available"
-            raise StopIteration(message)
+            return self._initial.next_weather()
         return self._fallback.next_weather()
